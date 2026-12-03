@@ -10,7 +10,6 @@ WORKDIR /app
 # Install build dependencies.
 # Add extra libs here if your crate needs them, e.g. libssl-dev, pkg-config, clang.
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    bedtools \
     git \
     pkg-config \
     ca-certificates \
@@ -37,6 +36,7 @@ FROM debian:trixie-slim AS runtime
 WORKDIR /app
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    bedtools \
     ca-certificates \
     gzip \
     procps \
