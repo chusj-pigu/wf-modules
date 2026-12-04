@@ -794,7 +794,8 @@ process CLASSY_COMBINED {
         path(bam),
         path(bai),
         val(genome),
-        path(ref)
+        path(ref),
+        val(tumor_type)
 
     output:
     tuple val(meta),
@@ -826,10 +827,12 @@ process CLASSY_COMBINED {
     def threads = task.cpus
     def prefix = task.ext.prefix ?: "${meta.id}"
     def ref_id = genome.id == "hs1" ? 't2t' : genome.id
+    def exclude = tumor_type in ["brain", "other"] ? "" : "--exclude sturgeon"
     """
     classy combined \\
         -i ${bam} \\
         -o ${prefix}_combined_classification.json \\
+        ${exclude} \\
         --sample ${prefix} \\
         --reference ${ref} \\
         --use-pileup \\
