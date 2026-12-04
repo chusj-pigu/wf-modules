@@ -94,8 +94,8 @@ process ICHORCNA {
         'chr1,chr2,chr3,chr4,chr5,chr6,chr7,chr8,chr9,chr10,chr11,chr12,chr13,chr14,chr15,chr16,chr17,chr18,chr19,chr20,chr21,chr22,chrX,chrY'
     def chr_name = chrWig.replaceAll(/chr/, '').split(',')
 
-    def chrList_num = chr_name.takeWhile{ it -> it.isInteger() }.collect { it -> it.toInteger() }.toSorted()
-    def chrList_non_numeric = chr_name.collect { it -> it.toUpperCase() }.contains('X') ? "X" : null
+    def chrList_num = chr_name.takeWhile{ c -> c.isInteger() }.collect { c -> c.toInteger() }.toSorted()
+    def chrList_non_numeric = chr_name.collect { c -> c.toUpperCase() }.contains('X') ? "X" : null
 
     def numericPart = ''
     if (chrList_num.size() > 0) {
