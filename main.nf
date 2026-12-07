@@ -148,7 +148,7 @@ process NASVAR_KARYOTYPE {
     label 'process_low'
     label 'process_medium_low_cpu'
     label 'process_medium_low_memory'
-    label 'process_very_low_time'
+    label 'process_low_time'
 
     tag "$meta.id"
 
@@ -216,7 +216,7 @@ process NASVAR_MAF {
     label 'process_low'
     label 'process_medium_low_cpu'
     label 'process_medium_low_memory'
-    label 'process_very_low_time'
+    label 'process_low_time'
 
     tag "$meta.id"
 
