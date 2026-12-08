@@ -274,10 +274,12 @@ process BEDTOOLS_INTERSECT_MAF {
     input:
     tuple val(meta),
         path(bed),
-        val(genome)
+        val(genome),
+        val(samples)
 
     output:
     tuple val(meta),
+        val(samples),
         path("*maf_sites.tsv"),
         emit: maf_sites
     path "versions.yml",
