@@ -36,6 +36,7 @@ process CLAIRS_TO_CALL {
     script:
     def args = task.ext.args ?: ''
     def prefix = task.ext.prefix ?: "${meta.id}"
+    def regions = bed ? "--bed_fn ${bed}" : ""
     """
     run_clairs_to \\
         ${args} \\
@@ -44,7 +45,7 @@ process CLAIRS_TO_CALL {
         --tumor_bam_fn ${bam} \\
         --ref_fn ${ref} \\
         --platform ${model} \\
-        --bed_fn ${bed} \\
+        ${regions} \\
         -o ${prefix}
 
     cat <<-END_VERSIONS > versions.yml
