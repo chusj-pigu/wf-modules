@@ -446,7 +446,7 @@ process QUARTO_TABLE_TABS {
             "#| label: ${safe_label}",
             "#| tbl-cap: \"${caption_list[i]}\"",
             "#| echo: false",
-            "vroom(\"${table_list[i]}\", col_names = ${col_vector}, show_col_types = FALSE) |>",
+            "vroom(\"${table_list[i]}\", col_names = ${col_vector}, col_types = vroom::cols(.default = \"c\"), show_col_types = FALSE) |>",
             "  head(1000) |>",
             "  kable(format = \"html\", escape = FALSE) |>",
             "  kable_styling(",
