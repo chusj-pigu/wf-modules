@@ -31,6 +31,7 @@ process CLAIR3_CALL {
     def args = task.ext.args ?: ''
     def args2 = task.ext.args2 ?: ''
     def prefix = task.ext.prefix ?: "${meta.id}"
+    def regions = bed ? "--bed_fn=${bed}" : ""
     """
     cp -L ${ref} ref_local.fa
     cp -L ${fai} ref_local.fa.fai
@@ -40,7 +41,7 @@ process CLAIR3_CALL {
         ${args2} \\
         --threads=${task.cpus} \\
         --sample_name=${prefix} \\
-        --bed_fn=${bed} \\
+        ${regions} \\
         --platform='ont' \\
         --model_path="/opt/models/${model}" \\
         --bam_fn=\${PWD}/${bam} \\
